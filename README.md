@@ -173,10 +173,13 @@ compiled from source. Two things keep that manageable:
   before `/usr/local/bin`. Node is fnm's default version on PATH, not
   `fnm env`, which would add ~13ms to every shell; `fnm use` doesn't work.
 - **Pins.** `make brew-pin` pins `BREW_PINS` in the Makefile: formulae whose
-  upgrade rebuilds a large part of the tree (icu4c, openssl, python), needs
-  rust (librsvg) or pulls in a new icu4c (boost). Formulae that need a newer
-  pinned dependency are then refused by `brew upgrade` (harfbuzz, plantuml,
-  tesseract); that's expected. Check what an update would build with
+  upgrade needs rust (librsvg), pulls in a new icu4c (boost) or can't be
+  built on Intel at all (openjdk 27+ needs arm64, and plantuml wants the
+  latest openjdk). Versioned formulae such as `openssl@4`, `python@3.14` and
+  `icu4c@78` stay unpinned: a pin only holds back their patch releases, which
+  rebuild just that formula, while it blocks the upgrade of everything that
+  depends on them. Formulae that need a newer pinned dependency are refused
+  by `brew upgrade`; that's expected. Check what an update would build with
   `brew upgrade --dry-run --greedy`, and unpin with `brew unpin <formula>`
   when you do want the rebuild.
 
