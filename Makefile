@@ -40,10 +40,14 @@ brew-check: ## Show drift between installed Homebrew packages and the Brewfiles
 	  | comm -23 - <(echo "$$listed") | sed 's/^/  /'
 
 # Without bottles an upgrade of these rebuilds a large part of the tree:
-# icu4c and openssl are linked by node, openjdk, harfbuzz, poppler, …;
 # librsvg needs rust to build; graphviz and openjdk are what plantuml uses;
-# a boost upgrade pulls in the next icu4c.
-BREW_PINS := librsvg graphviz icu4c@78 python@3.14 python@3.15 openjdk openssl@4 boost
+# a boost upgrade pulls in the next icu4c. openjdk 27+ needs arm64, so
+# plantuml (which wants the latest openjdk) can't upgrade either.
+# Versioned formulae (openssl@4, python@3.14, icu4c@78) are not pinned: a pin
+# only holds back their patch releases, which rebuild just that formula, and
+# blocks every dependent's upgrade. It doesn't stop the move to a new major
+# (icu4c@79), which is a separate formula.
+BREW_PINS := librsvg graphviz openjdk plantuml boost
 
 brew-pin: ## Pin formulae whose source upgrade cascades (BREW_PINS); unpin with brew unpin
 	@for f in $(BREW_PINS); do \
