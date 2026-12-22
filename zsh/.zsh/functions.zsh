@@ -199,3 +199,40 @@ battery() {
   print -P "${color}● ${percent}%%%f  ──  ${state}  ──  %F{blue}${time_left}%f  ──  %F{cyan}${watts}W%f"
   print -P "$bar"
 }
+
+mp3yoto() {
+  if ! command -v ffmpeg >/dev/null; then
+    echo "Error: ffmpeg not found (install with: brew install ffmpeg)" >&2
+    return 1
+  fi
+
+  local dir=$(pwd -P)
+  local naam="${dir##*/}"
+  local uit="${1:-$naam.mp3}"
+
+  local -a files
+  files=( *.mp3(nN) )
+  files=( ${files:#${(b)uit}} )
+  if (( ${#files} < 2 )); then
+    echo "Error: fewer than two mp3 files in this folder." >&2
+    return 1
+  fi
+
+  local lijst=$(mktemp -t mp3yoto) || { echo "Error: could not create temporary file." >&2; return 1; }
+  local f p
+  for f in $files; do
+    p=$(printf '%s' "$dir/$f" | sed "s/'/'\\\\''/g")
+    printf "file '%s'\n" "$p"
+  done > "$lijst"
+
+  ffmpeg -hide_banner -f concat -safe 0 -i "$lijst" -i "${files[1]}" \
+    -map 0:a -map '1:v?' -c:a libmp3lame -b:a 128k -c:v copy \
+    -map_metadata 1 -metadata title="$naam" -metadata track= \
+    -id3v2_version 3 \
+    -metadata:s:v title="Album cover" -metadata:s:v comment="Cover (front)" \
+    "$uit"
+  local rc=$?
+  rm -f "$lijst"
+  return $rc
+}
+
