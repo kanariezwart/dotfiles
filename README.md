@@ -134,31 +134,50 @@ make install
 
 ## Commands
 
+`make help` lists them all. The update commands are in
+[Keeping up to date](#keeping-up-to-date).
+
+**Install**
+
 | Command | Description |
 |---|---|
 | `make install` | Full install: brew packages, tools, symlinks and one-time setup |
 | `make brew` | Install base packages from Brewfile |
-| `make brew-check` | Show drift between installed Homebrew packages and the Brewfiles |
 | `make dev` | Install development tools from `Brewfile.dev` |
 | `make tools` | Install rustup, deno, node (fnm) and the tools in `install/cargo.txt` and `install/pipx.txt` as prebuilt binaries |
 | `make brew-pin` | Pin formulae whose source upgrade cascades into rebuilds (Mac without bottles) |
 | `make linux` | Install Linux packages from `install/apt.txt` (Debian/Ubuntu) |
+
+**Symlinks**
+
+| Command | Description |
+|---|---|
 | `make stow` | Create symlinks only |
 | `make unstow` | Remove all symlinks |
 | `make test` | Simulate stow without modifying filesystem |
+
+**One-time setup**
+
+`make setup` runs all of these for this OS (safe to rerun); each also runs on its own.
+
+| Command | Description |
+|---|---|
+| `make ssh` | Create SSH directory and a config.local template, included from ~/.ssh/config; load keys into the agent on first use (`AddKeysToAgent`) |
+| `make timezone` | Set the system timezone (`TIMEZONE`); automatic timezone on macOS |
+| `make locale` | Generate and set `LOCALE` on Linux; region and languages on macOS |
+| `make screenshots` | Save screenshots to `~/Documents/Screenshots` (macOS) |
+| `make defaults` | Apply macOS system defaults |
+| `make iterm` | Let iTerm2 load and save its settings in `iterm2/` of this repo (macOS) |
+
+**Testing and startup speed**
+
+| Command | Description |
+|---|---|
 | `make docker-test` | Smoke test zsh startup in a vanilla Linux container |
 | `make docker-shell` | Open zsh with these dotfiles in a vanilla Linux container |
 | `make docker-bench` | Time zsh startup and profile it in a vanilla Linux container |
 | `make bench` | Measure zsh startup and input latency ([zsh-bench](https://github.com/romkatv/zsh-bench), fetched on first use) |
 | `make profile` | Show where zsh startup time goes (zprof) |
-| `make update` | Pull latest changes and restow |
-| `make setup` | Run all one-time setup tasks for this OS (safe to rerun) |
-| `make timezone` | Set the system timezone (`TIMEZONE`); automatic timezone on macOS |
-| `make locale` | Generate and set `LOCALE` on Linux; region and languages on macOS |
-| `make defaults` | Apply macOS system defaults |
-| `make iterm` | Let iTerm2 load and save its settings in `iterm2/` of this repo |
-| `make ssh` | Create SSH directory and a config.local template, included from ~/.ssh/config; load keys into the agent on first use (`AddKeysToAgent`) |
-| `make screenshots` | Save screenshots to `~/Documents/Screenshots` |
 
 ## Intel Mac: Homebrew without bottles
 
