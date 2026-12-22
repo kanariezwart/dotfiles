@@ -46,23 +46,10 @@ fi
 cd "$DOTFILES"
 
 # =============================================================================
-# Install packages and symlinks
+# Install packages, symlinks and one-time setup: make install
 # =============================================================================
-echo "Installing brew packages..."
-# Don't abort the bootstrap when single entries fail (e.g. mas apps need a
-# signed-in App Store account); stow and setup should still run
-brew bundle --file=install/Brewfile \
-  || echo "⚠ Some Brewfile entries failed – fix the cause and rerun: make brew"
-
-echo "Installing tools outside Homebrew (bat, delta, vivid, …)..."
-make tools || echo "⚠ make tools failed – fix the cause and rerun: make tools"
-
-echo "Creating symlinks..."
-for package in zsh git shell; do
-  stow --target="$HOME" "$package"
-done
-
-echo "Running one-time setup..."
-make setup
+# -k: keep going when one step fails (e.g. mas apps need a signed-in App Store
+# account), so stow and setup still run; rerun the failed step afterwards
+make -k install || echo "⚠ Some steps failed – see the errors above, fix the cause and rerun make install"
 
 echo "Done!"
