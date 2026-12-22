@@ -28,14 +28,20 @@
   pager      = delta
   excludesfile = ~/.gitignore_global
 
-[credential]
-  helper = osxkeychain
-
 [gpg]
   program = gpg
 
 [diff]
   colorMoved = zebra
+
+[fetch]
+  prune = true
+
+[init]
+  defaultBranch = main
+
+[merge]
+  conflictStyle = zdiff3
 
 [color "decorate"]
   HEAD                     = 14 normal italic

@@ -16,13 +16,6 @@ brew "rbenv"
 brew "yarn"
 brew "oven-sh/bun/bun"
 
-# php
-brew "php"
-brew "composer"
-
-# java (openjdk comes with plantuml)
-brew "jenv"
-
 # Infrastructure
 brew "kubernetes-cli"
 brew "kubectx"

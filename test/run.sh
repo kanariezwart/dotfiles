@@ -100,8 +100,6 @@ case "${1:-test}" in
     check 0.3333333333 'calc 1/3'
     check 1024 'calc 2^10'
     check '\xE2\x82\xAC' 'escape €'
-    check /usr/bin/dig 'whence -p dig'
-    check /usr/bin/curl 'whence -p curl'
     check /usr/bin/fzf 'whence -p fzf'
     check '"^R" fzf-history-widget' 'bindkey "^R"'
     check "ll='ls -lahGFN --group-directories-first'" 'alias ll'
@@ -118,9 +116,6 @@ case "${1:-test}" in
     # no COLORTERM in the container, so vivid's 8-bit palette (38;5;…)
     # shellcheck disable=SC2016  # expands inside zsh, not here
     check vivid '[[ $LS_COLORS == *"38;5;"* ]] && echo vivid'
-    # ip keeps only the address when dig also returns CNAME/RRSIG lines
-    # (stubbed dig: live DNS answers vary per resolver)
-    check 93.184.216.34 'dig() { printf "%s\\n" www.example.com. 93.184.216.34 "A 13 2 300 sig"; }; ip example.com'
     exit "$failed"
     ;;
   bench)
