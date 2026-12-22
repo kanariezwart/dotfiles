@@ -206,26 +206,30 @@ mp3yoto() {
     return 1
   fi
 
-  local dir=$(pwd -P)
-  local naam="${dir##*/}"
-  local uit="${1:-$naam.mp3}"
+  # null_glob: no error when there are no mp3s; numeric_glob_sort: 2 before 10
+  setopt local_options null_glob numeric_glob_sort
 
-  local -a files
-  files=( *.mp3(nN) )
-  files=( ${files:#${(b)uit}} )
-  if (( ${#files} < 2 )); then
+  local dir naam uit lijst f p
+  dir=$(pwd -P)
+  naam="${dir##*/}"
+  uit="${1:-$naam.mp3}"
+
+  local -a files=()
+  for f in *.mp3; do
+    [[ "$f" == "$uit" ]] || files+=("$f")
+  done
+  if (( ${#files[@]} < 2 )); then
     echo "Error: fewer than two mp3 files in this folder." >&2
     return 1
   fi
 
-  local lijst=$(mktemp -t mp3yoto) || { echo "Error: could not create temporary file." >&2; return 1; }
-  local f p
-  for f in $files; do
+  lijst=$(mktemp -t mp3yoto) || { echo "Error: could not create temporary file." >&2; return 1; }
+  for f in "${files[@]}"; do
     p=$(printf '%s' "$dir/$f" | sed "s/'/'\\\\''/g")
     printf "file '%s'\n" "$p"
   done > "$lijst"
 
-  ffmpeg -hide_banner -f concat -safe 0 -i "$lijst" -i "${files[1]}" \
+  ffmpeg -hide_banner -f concat -safe 0 -i "$lijst" -i "${files[@]:0:1}" \
     -map 0:a -map '1:v?' -c:a libmp3lame -b:a 128k -c:v copy \
     -map_metadata 1 -metadata title="$naam" -metadata track= \
     -id3v2_version 3 \
