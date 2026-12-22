@@ -54,6 +54,7 @@ cask "firefox"
 
 # Communication
 cask "signal"
+cask "whatsapp"
 
 # Productivity
 cask "flycut"
@@ -64,6 +65,7 @@ cask "cleanmymac-cli"                 # `cleanmymac` / `cmm` command
 # Media
 cask "vlc"
 cask "spotify"
+cask "calibre"
 
 # Network
 cask "tunnelblick"
@@ -79,6 +81,10 @@ cask "coconutbattery"
 cask "suspicious-package"
 cask "apparency"
 cask "kextviewr"
+
+# Games
+cask "steam"
+cask "openra"
 
 # Mac App Store apps (installed and updated by the App Store; needs a signed-in account)
 mas "Bitwarden", id: 1352778147
