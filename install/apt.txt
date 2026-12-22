@@ -2,12 +2,6 @@
 # Tools the dotfiles use that a vanilla Linux install lacks
 # (on macOS they ship with the OS or come from the Brewfile).
 
-# dig – used by digga and ip
-bind9-dnsutils
-
-# curl – used by ip
-curl
-
 # ssh-agent – started by the ssh-agent plugin (.zshrc)
 openssh-client
 

@@ -99,7 +99,7 @@ sudo apt-get update && sudo apt-get install -y git make stow zsh
 git clone https://github.com/kanariezwart/dotfiles.git ~/Projects/system/dotfiles
 cd ~/Projects/system/dotfiles
 make stow                 # symlink the dotfiles (move conflicting files like ~/.zshrc aside first)
-make linux                # tools from install/apt.txt (dig, curl, fzf)
+make linux                # tools from install/apt.txt (fzf, vivid, ssh-agent)
 make setup                # SSH folder + ~/.ssh/config.local, timezone, en_US.UTF-8 locale
 chsh -s "$(command -v zsh)"
 ```
@@ -278,8 +278,6 @@ In `make docker-shell`, try for example:
 ```zsh
 calc 22/7            # functions
 escape €
-ip example.com
-digga example.com
 alias                # aliases
 git <Tab>            # completion (fzf-tab)
 echo $DOTFILES       # environment from .zprofile / .shell_env
