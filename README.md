@@ -175,7 +175,8 @@ compiled from source. Two things keep that manageable:
 - **Pins.** `make brew-pin` pins `BREW_PINS` in the Makefile: formulae whose
   upgrade needs rust (librsvg), pulls in a new icu4c (boost) or can't be
   built on Intel at all (openjdk 27+ needs arm64, and plantuml wants the
-  latest openjdk). Versioned formulae such as `openssl@4`, `python@3.14` and
+  latest openjdk; handbrake 1.12+ compiles Metal shaders, which needs the
+  full Xcode). Versioned formulae such as `openssl@4`, `python@3.14` and
   `icu4c@78` stay unpinned: a pin only holds back their patch releases, which
   rebuild just that formula, while it blocks the upgrade of everything that
   depends on them. Formulae that need a newer pinned dependency are refused
